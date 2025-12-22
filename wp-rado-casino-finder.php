@@ -20,3 +20,21 @@ define( 'WP_RADO_CASINO_FINDER_VERSION', '1.0.0' );
 define( 'WP_RADO_CASINO_FINDER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WP_RADO_CASINO_FINDER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WP_RADO_CASINO_FINDER_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+
+if ( ! file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
+    return;
+}
+require __DIR__ . '/vendor/autoload.php';
+
+use WpRadoCasinoFinder\PluginInit;
+
+function wp_rado_casino_finder_init() {
+    load_plugin_textdomain( 
+        'wp-rado-casino-finder', 
+        false, 
+        dirname( WP_RADO_CASINO_FINDER_PLUGIN_BASENAME ) . '/languages' 
+    );
+
+    PluginInit::getInstance();
+}
+add_action( 'plugins_loaded', 'wp_rado_casino_finder_init' );
