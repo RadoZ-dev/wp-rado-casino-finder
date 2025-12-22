@@ -26,6 +26,19 @@ class AdminAssets {
 
             $this->localize_meta_fields_script();
         }
+
+        if ( $this->is_casino_post_page( $hook ) ) {
+            wp_enqueue_media();
+            wp_enqueue_script(
+                'wp-rado-casino-media-uploader',
+                WP_RADO_CASINO_FINDER_PLUGIN_URL . 'assets/admin/js/enqueue-media-uploader.js',
+                [],
+                WP_RADO_CASINO_FINDER_VERSION,
+                true
+            );
+
+            $this->localize_media_uploader_script();
+        }
     }
 
     public function enqueue_styles( string $hook ): void {
@@ -55,6 +68,13 @@ class AdminAssets {
         ] );
     }
 
+    private function localize_media_uploader_script(): void {
+        wp_localize_script( 'wp-rado-casino-media-uploader', 'casinoMediaUploader', [
+            'selectLogoTitle' => __( 'Select Logo', 'wp-rado-casino-finder' ),
+            'useImageText'    => __( 'Use this image', 'wp-rado-casino-finder' ),
+        ] );
+    }
+
     private function is_plugin_page( string $hook ): bool {
         $plugin_pages = [
             'toplevel_page_wp-rado-casino-finder',
@@ -77,6 +97,15 @@ class AdminAssets {
 
     private function is_meta_fields_page( string $hook ): bool {
         return 'online-casinos-finder_page_wp-rado-casino-finder-fields' === $hook;
+    }
+
+    private function is_casino_post_page( string $hook ): bool {
+        if ( ! in_array( $hook, [ 'post.php', 'post-new.php' ] ) ) {
+            return false;
+        }
+
+        global $post_type;
+        return 'online_casino' === $post_type;
     }
 }
 
