@@ -1,0 +1,25 @@
+/**
+ * Admin Styles for WP Rado Casino Finder
+ */
+
+.wrap .field-row {
+    transition: background-color 0.2s ease;
+}
+
+.wrap .field-row:hover {
+    background: #f5f5f5 !important;
+}
+
+.wrap .option-row {
+    transition: opacity 0.2s ease;
+}
+
+.wrap .button.remove-field,
+.wrap .button.remove-option {
+    color: #b32d2e;
+}
+
+.wrap .button.remove-field:hover,
+.wrap .button.remove-option:hover {
+    color: #dc3232;
+}
