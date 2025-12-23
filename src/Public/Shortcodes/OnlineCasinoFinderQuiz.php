@@ -28,14 +28,42 @@ class OnlineCasinoFinderQuiz {
         ob_start();
         ?>
         <div class="online-casino-finder-quiz" data-questions-count="<?php echo esc_attr( $questions_count ); ?>">
-            <h2><?php echo esc_html( $attributes['title'] ); ?></h2>
-            <p><?php echo esc_html( $attributes['description'] ); ?></p>
+            <?php if ( ! empty( $attributes['title'] ) ) : ?>
+                <h2><?php echo esc_html( $attributes['title'] ); ?></h2>
+            <?php endif; ?>
+            
+            <?php if ( ! empty( $attributes['description'] ) ) : ?>
+                <p><?php echo esc_html( $attributes['description'] ); ?></p>
+            <?php endif; ?>
+
+            <div class="online-casino-finder-quiz__step-indicator">
+                <?php foreach ( $questions as $index => $question ) : ?>
+                    <div class="online-casino-finder-quiz__step-indicator-item <?php echo $index === 0 ? 'is-active' : ''; ?>" data-label="<?php echo esc_attr( $question['label'] ); ?>">
+                        <p><?php echo esc_html( $question['label'] ); ?></p>
+                        <div class="online-casino-finder-quiz__step-indicator-number">
+                            <?php echo $index + 1; ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+
+                <div class="online-casino-finder-quiz__step-indicator-item <?php echo $index === 0 ? 'is-active' : ''; ?>"  data-label="<?php echo esc_attr( __( 'Best', 'wp-rado-casino-finder' ) ); ?>">
+                    <p><?php echo esc_html__( 'Best', 'wp-rado-casino-finder' ); ?></p>
+                    <div class="online-casino-finder-quiz__step-indicator-number">
+                        <?php echo $questions_count + 1; ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="online-casino-finder-quiz__start-over-and-back-buttons">
+                <button type="button" class="online-casino-finder-quiz__back-button"><?php echo esc_html__( 'Back', 'wp-rado-casino-finder' ); ?></button>
+                <button type="button" class="online-casino-finder-quiz__start-over-button"><?php echo esc_html__( 'Start Over', 'wp-rado-casino-finder' ); ?></button>
+            </div>
 
             <form class="online-casino-finder-quiz__quiz-form">
                 <?php foreach ( $questions as $index => $question ) : ?>
                     <div class="online-casino-finder-quiz__quiz-step <?php echo $index === 0 ? 'is-active' : ''; ?>">
                         <h3 class="online-casino-finder-quiz__question">
-                            <?php echo esc_html( $question[ 'label' ] ); ?>
+                            <?php echo esc_html( $question['heading'] ); ?>
                         </h3>
 
                         <div class="online-casino-finder-quiz__answers">
