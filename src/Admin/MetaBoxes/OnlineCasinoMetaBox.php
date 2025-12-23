@@ -125,7 +125,7 @@ class OnlineCasinoMetaBox {
 
         foreach ( $fields as $field ) {
             $field_key = $field['key'] ?? '';
-            $field_label = $field['label'] ?? '';
+            $field_heading = $field['heading'] ?? '';
             $field_options = $field['options'] ?? [];
             
             if ( empty( $field_key ) ) {
@@ -136,7 +136,7 @@ class OnlineCasinoMetaBox {
 
             echo '<div class="online-casino-meta-field" style="margin-bottom: 20px;">';
             echo '<label style="display: block; font-weight: 600; margin-bottom: 5px;">';
-            echo esc_html( $field_label );
+            echo esc_html( $field_heading );
             echo '</label>';
             
             echo '<select name="' . esc_attr( $field_key ) . '" style="width: 100%; max-width: 400px;">';
