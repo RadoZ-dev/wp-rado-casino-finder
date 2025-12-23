@@ -1,0 +1,14 @@
+{
+  "name": "wp-rado-casino-finder",
+  "version": "1.0.0",
+  "description": "WordPress Casino Finder Plugin",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^27.0.0",
+    "css-minimizer-webpack-plugin": "^7.0.4",
+    "webpack-fix-style-only-entries": "^0.6.1"
+  }
+}
