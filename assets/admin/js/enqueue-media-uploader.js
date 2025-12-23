@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', function() {
+( () => {
+  window.addEventListener( 'load', () => {
     let frame;
     
     const uploadBtn = document.querySelector('.casino-logo-upload-btn');
@@ -44,4 +45,5 @@ document.addEventListener('DOMContentLoaded', function() {
         logoPreview.style.display = 'none';
         removeBtn.style.display = 'none';
     });
-});
+  } );
+} )();
