@@ -46,6 +46,7 @@ class OnlineCasinoMetaBox {
         $vip = get_post_meta( $post->ID, 'casino_vip', true );
         $offer = get_post_meta( $post->ID, 'casino_offer', true );
         $bonus_code = get_post_meta( $post->ID, 'casino_bonus_code', true );
+        $affiliate_link = get_post_meta( $post->ID, 'casino_affiliate_link', true );
 
         $logo_url = $logo_id ? wp_get_attachment_url( $logo_id ) : '';
         ?>
@@ -114,6 +115,13 @@ class OnlineCasinoMetaBox {
                 </label>
                 <input type="text" name="casino_bonus_code" value="<?php echo esc_attr( $bonus_code ); ?>" style="width: 100%; max-width: 400px;">
             </div>
+
+            <div class="online-casino-meta-field" style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">
+                    <?php esc_html_e( 'Affiliate Link', 'wp-rado-casino-finder' ); ?>
+                </label>
+                <input type="url" name="casino_affiliate_link" value="<?php echo esc_attr( $affiliate_link ); ?>" style="width: 100%; max-width: 400px;" placeholder="https://">
+            </div>
         </div>
         <?php
     }
@@ -179,14 +187,19 @@ class OnlineCasinoMetaBox {
             'casino_packages',
             'casino_vip',
             'casino_offer',
-            'casino_bonus_code'
+            'casino_bonus_code',
+            'casino_affiliate_link'
         ];
 
         foreach ( $static_fields as $field ) {
             if ( isset( $_POST[ $field ] ) ) {
-                $value = $field === 'casino_logo' 
-                    ? absint( $_POST[ $field ] ) 
-                    : sanitize_text_field( $_POST[ $field ] );
+                if ( $field === 'casino_logo' ) {
+                    $value = absint( $_POST[ $field ] );
+                } elseif ( $field === 'casino_affiliate_link' ) {
+                    $value = esc_url_raw( $_POST[ $field ] );
+                } else {
+                    $value = sanitize_text_field( $_POST[ $field ] );
+                }
                 update_post_meta( $post_id, $field, $value );
             } else {
                 delete_post_meta( $post_id, $field );
