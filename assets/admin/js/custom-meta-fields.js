@@ -13,8 +13,10 @@
         newField.style.cssText = 'border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; background: #f9f9f9;';
         newField.innerHTML = `
           <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+            <label style="min-width: 120px;"><strong>${i18n.fieldHeading || 'Field Heading:'}:</strong></label>
+            <input type="text" name="fields[${fieldIndex}][heading]" style="flex: 1;" placeholder="Enter field heading">
             <label style="min-width: 100px;"><strong>${i18n.fieldLabel || 'Field Label:'}:</strong></label>
-            <input type="text" name="fields[${fieldIndex}][label]" style="flex: 1;" placeholder="Enter field label">
+            <input type="text" name="fields[${fieldIndex}][label]" style="width: 20%;" placeholder="Enter field label">
             <input type="hidden" name="fields[${fieldIndex}][type]" value="dropdown">
             <button type="button" class="button remove-field">× ${i18n.removeField || 'Remove Field'}</button>
           </div>
