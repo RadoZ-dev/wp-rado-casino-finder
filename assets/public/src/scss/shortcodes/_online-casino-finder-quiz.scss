@@ -1,4 +1,108 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
 .online-casino-finder-quiz {
+    font-size: 16px;
+    border: 2px solid $color-gray-border;
+    border-radius: .5em;
+    padding: 1em;
+
+
+    &__title {
+        font-size: 1.5em;
+        margin: 0 0 .5em;
+        font-weight: 600;
+
+        @include breakpoint($tablet-breakpoint) {
+            font-size: 2em;
+        }
+    }   
+
+    &__description {
+        font-size: .75em;
+        margin: 0 0 2em;
+
+        @include breakpoint($large-mobile-breakpoint) {
+            font-size: 1em;
+        }
+    }
+
+    &__step-indicator {
+        display: flex;
+        gap: 1em;
+        margin-bottom: 2em;
+
+        @include breakpoint($large-mobile-breakpoint) {
+            margin-bottom: 2.5rem;
+        }
+
+        p {
+            margin: 0;
+            font-size: .75em;
+        }
+
+        &-item {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            
+            p {
+                line-height: 0.9em;
+                margin-bottom: .25rem;
+                font-weight: 500;
+
+                @include breakpoint($large-mobile-breakpoint) {
+                    font-size: 1em;
+                    margin-bottom: .5rem;
+                }
+            }
+
+            &.is-active, &.is-completed {
+                .online-casino-finder-quiz__step-indicator-number {
+                    background-color: $color-green;
+                    color: $color-white;
+                }
+            }
+
+            &.is-completed {
+                .online-casino-finder-quiz__step-indicator-connecting-line {
+                    transform: scaleX(1);
+                    background-color: $color-green;
+                }
+            }
+        }
+
+        &-connecting-line {
+            position: absolute;
+            left: 50%;
+            right: -50%;
+            height: .25em;
+            background-color: $color-gray-background;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.4s ease-out, background-color 0.3s ease;
+        }
+
+        &-number {
+            display: inline-flex;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background-color: $color-gray-background;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: background-color 0.4s ease-out, color 0.3s ease;
+            max-width: 4rem;
+        }
+    }
+
     &__quiz-step {
         display: none;
 
