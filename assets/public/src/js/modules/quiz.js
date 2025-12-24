@@ -1,0 +1,198 @@
+( () => {
+    window.addEventListener( 'load', () => {
+        const quiz = document.querySelector( '.online-casino-finder-quiz' );
+        if ( ! quiz ) return;
+
+        const steps = quiz.querySelectorAll( '.online-casino-finder-quiz__quiz-step' );
+        const indicators = quiz.querySelectorAll( '.online-casino-finder-quiz__step-indicator-item' );
+        const backBtn = quiz.querySelector( '.online-casino-finder-quiz__back-button' );
+        const startOverBtn = quiz.querySelector( '.online-casino-finder-quiz__start-over-button' );
+        const form = quiz.querySelector( '.online-casino-finder-quiz__quiz-form' );
+        const resultDiv = quiz.querySelector( '.online-casino-finder-quiz__result' );
+
+        let currentStep = 0;
+        const totalSteps = steps.length;
+        let originalLastStepHTML = steps[ steps.length - 1 ].innerHTML;
+        let isShowingResults = false;
+
+        const setActiveStep = ( index ) => {
+            steps.forEach( s => s.classList.remove( 'is-active' ) );
+            indicators.forEach( i => i.classList.remove( 'is-active' ) );
+
+            if ( steps[ index ] ) {
+                steps[ index ].classList.add( 'is-active' );
+                indicators[ index ].classList.add( 'is-active' );
+            }
+        };
+
+        const collectAnswers = () => {
+            const data = {};
+            form.querySelectorAll( 'input:checked' ).forEach( input => {
+                data[ input.name ] = input.value;
+            } );
+            return data;
+        };
+
+        form.addEventListener( 'change', e => {
+
+            if ( e.target.type !== 'radio' ) return;
+
+            if ( currentStep < totalSteps - 1 ) {
+                currentStep++;
+                setActiveStep( currentStep );
+            } else {
+                submitQuiz();
+            }
+        } );
+
+        if ( backBtn ) {
+            backBtn.addEventListener( 'click', () => {
+
+                if ( currentStep === 0 ) return;
+
+                if ( isShowingResults ) {
+                    const lastStep = steps[ steps.length - 1 ];
+                    lastStep.innerHTML = originalLastStepHTML;
+                    isShowingResults = false;
+                    form.style.display = 'flex';
+                    resultDiv.style.display = 'none';
+                    setActiveStep( currentStep );
+                    return;
+                }
+
+                currentStep--;
+                
+                const radios = steps[ currentStep ].querySelectorAll( 'input[type="radio"]' );
+                radios.forEach( r => r.checked = false );
+                
+                setActiveStep( currentStep );
+            } );
+        }
+
+        if ( startOverBtn ) {
+            startOverBtn.addEventListener( 'click', () => {
+
+                const lastStep = steps[ steps.length - 1 ];
+                lastStep.innerHTML = originalLastStepHTML;
+                isShowingResults = false;
+
+                form.reset();
+                form.style.display = 'flex';
+                resultDiv.style.display = 'none';
+                currentStep = 0;
+
+                steps.forEach( s => s.classList.remove( 'is-active' ) );
+                indicators.forEach( i => i.classList.remove( 'is-active' ) );
+
+                steps[ 0 ].classList.add( 'is-active' );
+                indicators[ 0 ].classList.add( 'is-active' );
+            } );
+        }
+
+
+        const submitQuiz = () => {
+
+            const answers = collectAnswers();
+            const data = new FormData();
+
+            data.append( 'action', 'wp_rado_casino_finder_get_quiz_result' );
+
+            Object.entries( answers ).forEach( ( [ key, value ] ) => {
+                data.append( key, value );
+            } );
+
+            if ( indicators.length > 0 ) {
+                indicators.forEach( i => i.classList.remove( 'is-active' ) );
+                indicators[ indicators.length - 1 ].classList.add( 'is-active' );
+            }
+
+            if ( typeof wpRadoCasinoFinderQuiz === 'undefined' ) {
+                console.error( 'wpRadoCasinoFinderQuiz is not defined' );
+                alert( 'Configuration error. Please refresh the page.' );
+                return;
+            }
+
+            fetch( wpRadoCasinoFinderQuiz.ajaxUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: data
+            } )
+            .then( res => {
+                if ( ! res.ok ) {
+                    throw new Error( `Network response was not ok: ${res.status} ${res.statusText}` );
+                }
+                return res.json();
+            } )
+            .then( res => {
+
+                if ( res.success && res.data && res.data.casino ) {
+                    const casino = res.data.casino;
+                    const logoImg = resultDiv.querySelector( '.online-casino-finder-quiz__result-casino-logo' );
+                    const logoLink = resultDiv.querySelector( '.online-casino-finder-quiz__result-logo' );
+                    const packagesValue = resultDiv.querySelector( '.online-casino-finder-quiz__result-packages-yes-or-no' );
+                    const vipValue = resultDiv.querySelector( '.online-casino-finder-quiz__result-vip-yes-or-no' );
+                    const offer = resultDiv.querySelector( '.online-casino-finder-quiz__result-offer' );
+                    const bonusCode = resultDiv.querySelector( '.online-casino-finder-quiz__result-bonus-code' );
+                    const postLink = resultDiv.querySelector( '.online-casino-finder-quiz__result-post-link' );
+                    const affiliateBtn = resultDiv.querySelector( '.online-casino-finder-quiz__result-affiliate-button' );
+                    const casinoNameSpans = resultDiv.querySelectorAll( '.online-casino-finder-quiz__casino-name' );
+                    
+                    if ( logoImg && casino.logo ) {
+                        logoImg.src = casino.logo;
+                        logoImg.alt = casino.name;
+                    }
+                    
+                    if ( logoLink && casino.affiliateLink ) {
+                        logoLink.href = casino.affiliateLink;
+                    }
+                    
+                    if ( packagesValue ) {
+                        packagesValue.textContent = casino.packages || 'N/A';
+                    }
+                    
+                    if ( vipValue ) {
+                        vipValue.textContent = casino.vip || 'N/A';
+                    }
+                    
+                    if ( offer ) {
+                        offer.textContent = casino.offer || '';
+                    }
+                    
+                    if ( bonusCode ) {
+                        bonusCode.textContent = casino.bonusCode || '';
+                    }
+                    
+                    if ( postLink ) {
+                        postLink.href = casino.permalink;
+                    }
+                    
+                    if ( casinoNameSpans.length > 0 ) {
+                        casinoNameSpans.forEach( span => {
+                            span.textContent = casino.name;
+                        } );
+                    }
+                    
+                    if ( affiliateBtn && casino.affiliateLink ) {
+                        affiliateBtn.href = casino.affiliateLink;
+                    }
+                    
+                    form.style.display = 'none';
+                    resultDiv.style.display = 'flex';
+                    
+                } else if ( res.data && res.data.message ) {
+                    const lastStep = steps[ steps.length - 1 ];
+                    lastStep.innerHTML = '<p>' + res.data.message + '</p>';
+                } else {
+                    const lastStep = steps[ steps.length - 1 ];
+                    lastStep.innerHTML = '<p>An error occurred. Please try again.</p>';
+                }
+
+                isShowingResults = true;
+                setActiveStep( steps.length - 1 );
+            } )
+            .catch( ( error ) => {
+                console.error( 'Quiz submission error:', error );
+            } );
+        }    
+    } );
+} )();
