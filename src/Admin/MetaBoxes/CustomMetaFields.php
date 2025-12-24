@@ -1,5 +1,5 @@
 <?php
-namespace WpRadoCasinoFinder\Admin;
+namespace WpRadoCasinoFinder\Admin\MetaBoxes;
 
 defined( 'ABSPATH' ) || exit;
 

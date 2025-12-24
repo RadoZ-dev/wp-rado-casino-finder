@@ -1,7 +1,7 @@
 <?php
 namespace WpRadoCasinoFinder\Admin;
 
-use WpRadoCasinoFinder\Admin\CustomMetaFields;
+use WpRadoCasinoFinder\Admin\MetaBoxes\CustomMetaFields;
 
 defined('ABSPATH') || exit;
 
