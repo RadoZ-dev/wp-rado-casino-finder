@@ -8,9 +8,10 @@ use WpRadoCasinoFinder\Admin\MetaBoxes\OnlineCasinoMetaBox;
 use WpRadoCasinoFinder\Admin\AdminMenu;
 use WpRadoCasinoFinder\Assets\AdminAssets;
 use WpRadoCasinoFinder\Assets\PublicAssets;
-use WpRadoCasinoFinder\Core\PostTypes\OnlineCasino;
+use WpRadoCasinoFinder\Core\PostTypes\OnlineCasino as OnlineCasinoPostType;
 use WpRadoCasinoFinder\Core\Traits\Singleton;
 use WpRadoCasinoFinder\Public\Shortcodes\OnlineCasinoFinderQuiz;
+use WpRadoCasinoFinder\Public\AJAX\OnlineCasinoQuizResult;
 
 class PluginInit
 {
@@ -23,11 +24,12 @@ class PluginInit
 
     public function init()
     {
-        new OnlineCasino();
+        new OnlineCasinoPostType();
         new OnlineCasinoMetaBox();
         new AdminAssets();
         new PublicAssets();
         new OnlineCasinoFinderQuiz();
+        new OnlineCasinoQuizResult();
 
         if ( is_admin() ) {
             new AdminMenu();
