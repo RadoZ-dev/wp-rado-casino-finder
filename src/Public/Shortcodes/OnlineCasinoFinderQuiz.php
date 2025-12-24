@@ -29,11 +29,11 @@ class OnlineCasinoFinderQuiz {
         ?>
         <div class="online-casino-finder-quiz" data-questions-count="<?php echo esc_attr( $questions_count ); ?>">
             <?php if ( ! empty( $attributes['title'] ) ) : ?>
-                <h2><?php echo esc_html( $attributes['title'] ); ?></h2>
+                <h2 class="online-casino-finder-quiz__title"><?php echo esc_html( $attributes['title'] ); ?></h2>
             <?php endif; ?>
             
             <?php if ( ! empty( $attributes['description'] ) ) : ?>
-                <p><?php echo esc_html( $attributes['description'] ); ?></p>
+                <p class="online-casino-finder-quiz__description"><?php echo esc_html( $attributes['description'] ); ?></p>
             <?php endif; ?>
 
             <div class="online-casino-finder-quiz__step-indicator">
@@ -41,9 +41,10 @@ class OnlineCasinoFinderQuiz {
                 $step_number = 0;
                 foreach ( $questions as $index => $question ) : 
                     $step_number++;
+                    $label = $question['label'] ?? $question['heading'] ?? '';
                 ?>
-                    <div class="online-casino-finder-quiz__step-indicator-item <?php echo $step_number === 1 ? 'is-active' : ''; ?>" data-label="<?php echo esc_attr( $question['label'] ); ?>">
-                        <p><?php echo esc_html( $question['label'] ); ?></p>
+                    <div class="online-casino-finder-quiz__step-indicator-item <?php echo $step_number === 1 ? 'is-active' : ''; ?>" data-label="<?php echo esc_attr( $label ); ?>">
+                        <p><?php echo esc_html( $label ); ?></p>
                         <div class="online-casino-finder-quiz__step-indicator-number">
                             <?php echo $step_number; ?>
                         </div>
