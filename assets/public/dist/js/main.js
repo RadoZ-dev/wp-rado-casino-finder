@@ -20,12 +20,44 @@
     let currentStep = 0;
     const totalSteps = steps.length;
     let originalLastStepHTML = steps[steps.length - 1].innerHTML;
+    let originalResultHTML = resultDiv.innerHTML;
     let isShowingResults = false;
+    indicators.forEach((indicator, index) => {
+      if (index < indicators.length - 1) {
+        const lineDiv = document.createElement('div');
+        lineDiv.className = 'online-casino-finder-quiz__step-indicator-connecting-line';
+        indicator.prepend(lineDiv);
+      }
+    });
+    const positionConnectingLines = () => {
+      indicators.forEach((indicator, index) => {
+        if (index >= indicators.length - 1) return;
+        const currentNumber = indicator.querySelector('.online-casino-finder-quiz__step-indicator-number');
+        if (!currentNumber) return;
+        const numberHeight = currentNumber.offsetHeight;
+        const fontSize = parseFloat(window.getComputedStyle(indicator).fontSize);
+        const lineHeightPx = fontSize * 0.25;
+        const bottomPosition = numberHeight / 2 - lineHeightPx / 2;
+        const lineDiv = indicator.querySelector('.online-casino-finder-quiz__step-indicator-connecting-line');
+        if (lineDiv) {
+          lineDiv.style.bottom = `${bottomPosition}px`;
+        }
+      });
+    };
+    positionConnectingLines();
+    window.addEventListener('resize', positionConnectingLines);
     const setActiveStep = index => {
       steps.forEach(s => s.classList.remove('is-active'));
-      indicators.forEach(i => i.classList.remove('is-active'));
+      indicators.forEach((i, idx) => {
+        i.classList.remove('is-active', 'is-completed');
+        if (idx < index) {
+          i.classList.add('is-completed');
+        }
+      });
       if (steps[index]) {
         steps[index].classList.add('is-active');
+      }
+      if (indicators[index]) {
         indicators[index].classList.add('is-active');
       }
     };
@@ -51,6 +83,7 @@
         if (isShowingResults) {
           const lastStep = steps[steps.length - 1];
           lastStep.innerHTML = originalLastStepHTML;
+          resultDiv.innerHTML = originalResultHTML;
           isShowingResults = false;
           form.style.display = 'flex';
           resultDiv.style.display = 'none';
@@ -67,13 +100,14 @@
       startOverBtn.addEventListener('click', () => {
         const lastStep = steps[steps.length - 1];
         lastStep.innerHTML = originalLastStepHTML;
+        resultDiv.innerHTML = originalResultHTML;
         isShowingResults = false;
         form.reset();
         form.style.display = 'flex';
         resultDiv.style.display = 'none';
         currentStep = 0;
         steps.forEach(s => s.classList.remove('is-active'));
-        indicators.forEach(i => i.classList.remove('is-active'));
+        indicators.forEach(i => i.classList.remove('is-active', 'is-completed'));
         steps[0].classList.add('is-active');
         indicators[0].classList.add('is-active');
       });
@@ -86,7 +120,12 @@
         data.append(key, value);
       });
       if (indicators.length > 0) {
-        indicators.forEach(i => i.classList.remove('is-active'));
+        indicators.forEach((i, idx) => {
+          i.classList.remove('is-active');
+          if (idx < indicators.length - 1) {
+            i.classList.add('is-completed');
+          }
+        });
         indicators[indicators.length - 1].classList.add('is-active');
       }
       if (typeof wpRadoCasinoFinderQuiz === 'undefined') {
@@ -152,14 +191,16 @@
           form.style.display = 'none';
           resultDiv.style.display = 'flex';
         } else if (res.data && res.data.message) {
-          const lastStep = steps[steps.length - 1];
-          lastStep.innerHTML = '<p>' + res.data.message + '</p>';
+          form.style.display = 'none';
+          resultDiv.innerHTML = '<p style="text-align: center; padding: 2em;">' + res.data.message + '</p>';
+          resultDiv.style.display = 'block';
         } else {
-          const lastStep = steps[steps.length - 1];
-          lastStep.innerHTML = '<p>An error occurred. Please try again.</p>';
+          form.style.display = 'none';
+          resultDiv.innerHTML = '<p style="text-align: center; padding: 2em;">An error occurred. Please try again.</p>';
+          resultDiv.style.display = 'block';
         }
         isShowingResults = true;
-        setActiveStep(steps.length - 1);
+        setActiveStep(indicators.length - 1);
       }).catch(error => {
         console.error('Quiz submission error:', error);
       });
