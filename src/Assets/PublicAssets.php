@@ -11,6 +11,9 @@ class PublicAssets {
     }
 
     public function enqueue_scripts(): void {
+        if ( ! $this->should_load_assets() ) {
+            return;
+        }
 
         wp_enqueue_script(
             'wp-rado-casino-finder-public',
@@ -30,6 +33,9 @@ class PublicAssets {
     }
 
     public function enqueue_styles(): void {
+        if ( ! $this->should_load_assets() ) {
+            return;
+        }
 
         wp_enqueue_style(
             'wp-rado-casino-finder-public',
@@ -37,5 +43,18 @@ class PublicAssets {
             [],
             WP_RADO_CASINO_FINDER_VERSION
         );
+    }
+
+    private function should_load_assets(): bool {
+        if ( is_singular( 'online_casino' ) || is_post_type_archive( 'online_casino' ) ) {
+            return true;
+        }
+
+        global $post;
+        if ( $post && has_shortcode( $post->post_content, 'online_casino_finder_quiz' ) ) {
+            return true;
+        }
+
+        return false;
     }
 }
