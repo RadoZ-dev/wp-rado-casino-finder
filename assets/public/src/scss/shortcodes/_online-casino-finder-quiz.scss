@@ -1,5 +1,13 @@
 .online-casino-finder-quiz {
-    p {
-        color: red;
+    &__quiz-step {
+        display: none;
+
+        &.is-active {
+            display: block;
+        }
+    }
+
+    &__result {
+        display: none;
     }
 }
