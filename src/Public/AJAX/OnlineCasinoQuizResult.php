@@ -58,15 +58,16 @@ class OnlineCasinoQuizResult {
 
         wp_send_json_success( [
             'casino' => [
-                'id'             => $post_id,
-                'name'           => get_post_meta( $post_id, 'casino_name', true ),
-                'logo'           => $logo_url,
-                'packages'       => get_post_meta( $post_id, 'casino_packages', true ),
-                'vip'            => get_post_meta( $post_id, 'casino_vip', true ),
-                'offer'          => get_post_meta( $post_id, 'casino_offer', true ),
-                'bonusCode'      => get_post_meta( $post_id, 'casino_bonus_code', true ),
-                'affiliateLink'  => get_post_meta( $post_id, 'casino_affiliate_link', true ),
-                'permalink'      => get_permalink( $post_id ),
+                'id'                => $post_id,
+                'name'              => get_post_meta( $post_id, 'casino_name', true ),
+                'logo'              => $logo_url,
+                'numberOfSlotGames' => get_post_meta( $post_id, 'casino_number_of_slot_games', true ),
+                'packages'          => get_post_meta( $post_id, 'casino_packages', true ),
+                'vip'               => get_post_meta( $post_id, 'casino_vip', true ),
+                'offer'             => get_post_meta( $post_id, 'casino_offer', true ),
+                'bonusCode'         => get_post_meta( $post_id, 'casino_bonus_code', true ),
+                'affiliateLink'     => get_post_meta( $post_id, 'casino_affiliate_link', true ),
+                'permalink'         => get_permalink( $post_id ),
             ]
         ] );
 

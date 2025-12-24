@@ -91,7 +91,7 @@ class OnlineCasinoFinderQuiz {
                 <div class="online-casino-finder-quiz__result-casino-details">
                     <div class="online-casino-finder-quiz__result-number-of-slot-games">
                         <span><?php echo esc_html__( 'Slot Games', 'wp-rado-casino-finder' ); ?></span>
-                        <span class="online-casino-finder-quiz__result-slot-games-count">936</span>
+                        <span class="online-casino-finder-quiz__result-slot-games-count"></span>
                     </div>
                     <div class="online-casino-finder-quiz__result-packages">
                         <span><?php echo esc_html__( 'Packages', 'wp-rado-casino-finder' ); ?></span>

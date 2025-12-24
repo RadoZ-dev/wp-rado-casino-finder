@@ -47,6 +47,7 @@ class OnlineCasinoMetaBox {
         $offer = get_post_meta( $post->ID, 'casino_offer', true );
         $bonus_code = get_post_meta( $post->ID, 'casino_bonus_code', true );
         $affiliate_link = get_post_meta( $post->ID, 'casino_affiliate_link', true );
+        $number_of_slot_games = get_post_meta( $post->ID, 'casino_number_of_slot_games', true );
 
         $logo_url = $logo_id ? wp_get_attachment_url( $logo_id ) : '';
         ?>
@@ -78,6 +79,13 @@ class OnlineCasinoMetaBox {
                         <img src="<?php echo esc_url( $logo_url ); ?>" style="max-width: 216px; height: auto; border: 1px solid #ddd;">
                     </div>
                 </div>
+            </div>
+
+            <div class="online-casino-meta-field" style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">
+                    <?php esc_html_e( 'Number of Slot Games', 'wp-rado-casino-finder' ); ?>
+                </label>
+                <input type="number" name="casino_number_of_slot_games" value="<?php echo esc_attr( $number_of_slot_games ); ?>" style="width: 100%; max-width: 400px;" min="0" step="1">
             </div>
 
             <div class="online-casino-meta-field" style="margin-bottom: 20px;">
@@ -188,7 +196,8 @@ class OnlineCasinoMetaBox {
             'casino_vip',
             'casino_offer',
             'casino_bonus_code',
-            'casino_affiliate_link'
+            'casino_affiliate_link',
+            'casino_number_of_slot_games'
         ];
 
         foreach ( $static_fields as $field ) {
@@ -197,6 +206,8 @@ class OnlineCasinoMetaBox {
                     $value = absint( $_POST[ $field ] );
                 } elseif ( $field === 'casino_affiliate_link' ) {
                     $value = esc_url_raw( $_POST[ $field ] );
+                } elseif ( $field === 'casino_number_of_slot_games' ) {
+                    $value = absint( $_POST[ $field ] );
                 } else {
                     $value = sanitize_text_field( $_POST[ $field ] );
                 }
