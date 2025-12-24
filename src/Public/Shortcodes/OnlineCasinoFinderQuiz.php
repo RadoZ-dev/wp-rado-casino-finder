@@ -83,7 +83,34 @@ class OnlineCasinoFinderQuiz {
                     </div>
                 <?php endforeach; ?>
             </form>
-        </div>
+
+            <div class="online-casino-finder-quiz__result">
+                <a href="#" class="online-casino-finder-quiz__result-logo">
+                    <img src="" alt="<?php echo esc_attr__( 'Visit Casino', 'wp-rado-casino-finder' ); ?>" class="online-casino-finder-quiz__result-casino-logo">
+                </a>
+                <div class="online-casino-finder-quiz__result-casino-details">
+                    <div class="online-casino-finder-quiz__result-number-of-slot-games">
+                        <span><?php echo esc_html__( 'Slot Games', 'wp-rado-casino-finder' ); ?></span>
+                        <span class="online-casino-finder-quiz__result-slot-games-count">936</span>
+                    </div>
+                    <div class="online-casino-finder-quiz__result-packages">
+                        <span><?php echo esc_html__( 'Packages', 'wp-rado-casino-finder' ); ?></span>
+                        <span class="online-casino-finder-quiz__result-packages-yes-or-no"></span>
+                    </div>
+                    <div class="online-casino-finder-quiz__result-vip">
+                        <span><?php echo esc_html__( 'VIP', 'wp-rado-casino-finder' ); ?></span>
+                        <span class="online-casino-finder-quiz__result-vip-yes-or-no"></span>
+                    </div>
+                </div>
+                <a href="#" class="online-casino-finder-quiz__result-post-link">
+                    <p><span class="online-casino-finder-quiz__casino-name"></span><?php echo esc_html__( ' review', 'wp-rado-casino-finder' ); ?></p>
+                    <p class="online-casino-finder-quiz__result-offer"></p>
+                </a>
+                <div class="online-casino-finder-quiz__result-bonus-code"></div>
+                <a href="#" class="online-casino-finder-quiz__result-affiliate-button" target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html__( 'Play at ', 'wp-rado-casino-finder' ); ?><span class="online-casino-finder-quiz__casino-name"></span> 
+                </a>   
+            </div>
         <?php
         return ob_get_clean();
     }
