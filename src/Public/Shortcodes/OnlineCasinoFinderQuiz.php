@@ -37,19 +37,23 @@ class OnlineCasinoFinderQuiz {
             <?php endif; ?>
 
             <div class="online-casino-finder-quiz__step-indicator">
-                <?php foreach ( $questions as $index => $question ) : ?>
-                    <div class="online-casino-finder-quiz__step-indicator-item <?php echo $index === 0 ? 'is-active' : ''; ?>" data-label="<?php echo esc_attr( $question['label'] ); ?>">
+                <?php 
+                $step_number = 0;
+                foreach ( $questions as $index => $question ) : 
+                    $step_number++;
+                ?>
+                    <div class="online-casino-finder-quiz__step-indicator-item <?php echo $step_number === 1 ? 'is-active' : ''; ?>" data-label="<?php echo esc_attr( $question['label'] ); ?>">
                         <p><?php echo esc_html( $question['label'] ); ?></p>
                         <div class="online-casino-finder-quiz__step-indicator-number">
-                            <?php echo $index + 1; ?>
+                            <?php echo $step_number; ?>
                         </div>
                     </div>
                 <?php endforeach; ?>
 
-                <div class="online-casino-finder-quiz__step-indicator-item <?php echo $index === 0 ? 'is-active' : ''; ?>"  data-label="<?php echo esc_attr( __( 'Best', 'wp-rado-casino-finder' ) ); ?>">
+                <div class="online-casino-finder-quiz__step-indicator-item"  data-label="<?php echo esc_attr( __( 'Best', 'wp-rado-casino-finder' ) ); ?>">
                     <p><?php echo esc_html__( 'Best', 'wp-rado-casino-finder' ); ?></p>
                     <div class="online-casino-finder-quiz__step-indicator-number">
-                        <?php echo $questions_count + 1; ?>
+                        <?php echo $step_number + 1; ?>
                     </div>
                 </div>
             </div>
@@ -60,8 +64,12 @@ class OnlineCasinoFinderQuiz {
             </div>
 
             <form class="online-casino-finder-quiz__quiz-form">
-                <?php foreach ( $questions as $index => $question ) : ?>
-                    <div class="online-casino-finder-quiz__quiz-step <?php echo $index === 0 ? 'is-active' : ''; ?>">
+                <?php 
+                $question_index = -1;
+                foreach ( $questions as $index => $question ) : 
+                    $question_index++;
+                ?>
+                    <div class="online-casino-finder-quiz__quiz-step <?php echo $question_index === 0 ? 'is-active' : ''; ?>">
                         <h3 class="online-casino-finder-quiz__question">
                             <?php echo esc_html( $question['heading'] ); ?>
                         </h3>
