@@ -1,7 +1,10 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 383
+/***/ "./assets/public/src/js/modules/quiz.js"
+/*!**********************************************!*\
+  !*** ./assets/public/src/js/modules/quiz.js ***!
+  \**********************************************/
 () {
 
 (() => {
@@ -105,6 +108,7 @@
           const casino = res.data.casino;
           const logoImg = resultDiv.querySelector('.online-casino-finder-quiz__result-casino-logo');
           const logoLink = resultDiv.querySelector('.online-casino-finder-quiz__result-logo');
+          const slotGamesCount = resultDiv.querySelector('.online-casino-finder-quiz__result-slot-games-count');
           const packagesValue = resultDiv.querySelector('.online-casino-finder-quiz__result-packages-yes-or-no');
           const vipValue = resultDiv.querySelector('.online-casino-finder-quiz__result-vip-yes-or-no');
           const offer = resultDiv.querySelector('.online-casino-finder-quiz__result-offer');
@@ -118,6 +122,9 @@
           }
           if (logoLink && casino.affiliateLink) {
             logoLink.href = casino.affiliateLink;
+          }
+          if (slotGamesCount) {
+            slotGamesCount.textContent = casino.numberOfSlotGames || '0';
           }
           if (packagesValue) {
             packagesValue.textContent = casino.packages || 'N/A';
@@ -174,6 +181,12 @@
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
+/******/ 		// Check if module exists (development only)
+/******/ 		if (__webpack_modules__[moduleId] === undefined) {
+/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
 /******/ 		var module = __webpack_module_cache__[moduleId] = {
 /******/ 			// no module.id needed
@@ -218,14 +231,31 @@
 /******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
 /******/ 	})();
 /******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
 /************************************************************************/
+var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
 (() => {
 "use strict";
-/* harmony import */ var _modules_quiz_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(383);
+/*!**************************************!*\
+  !*** ./assets/public/src/js/main.js ***!
+  \**************************************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _modules_quiz_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/quiz.js */ "./assets/public/src/js/modules/quiz.js");
 /* harmony import */ var _modules_quiz_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_modules_quiz_js__WEBPACK_IMPORTED_MODULE_0__);
 
 })();
 
 /******/ })()
 ;
+//# sourceMappingURL=main.js.map

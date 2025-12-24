@@ -129,6 +129,7 @@
                     const casino = res.data.casino;
                     const logoImg = resultDiv.querySelector( '.online-casino-finder-quiz__result-casino-logo' );
                     const logoLink = resultDiv.querySelector( '.online-casino-finder-quiz__result-logo' );
+                    const slotGamesCount = resultDiv.querySelector( '.online-casino-finder-quiz__result-slot-games-count' );
                     const packagesValue = resultDiv.querySelector( '.online-casino-finder-quiz__result-packages-yes-or-no' );
                     const vipValue = resultDiv.querySelector( '.online-casino-finder-quiz__result-vip-yes-or-no' );
                     const offer = resultDiv.querySelector( '.online-casino-finder-quiz__result-offer' );
@@ -144,6 +145,10 @@
                     
                     if ( logoLink && casino.affiliateLink ) {
                         logoLink.href = casino.affiliateLink;
+                    }
+                    
+                    if ( slotGamesCount ) {
+                        slotGamesCount.textContent = casino.numberOfSlotGames || '0';
                     }
                     
                     if ( packagesValue ) {
