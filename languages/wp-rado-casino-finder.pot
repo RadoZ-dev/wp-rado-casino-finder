@@ -1,0 +1,240 @@
+# Copyright (C) 2025 RadoZ
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Rado Casino Finder 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-rado-casino-finder\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-12-25T02:06:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-rado-casino-finder\n"
+
+#. Plugin Name of the plugin
+#: wp-rado-casino-finder.php
+msgid "WP Rado Casino Finder"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-rado-casino-finder.php
+msgid "https://github.com/RadoZ-dev/wp-rado-casino-finder"
+msgstr ""
+
+#. Description of the plugin
+#: wp-rado-casino-finder.php
+msgid "A WordPress plugin for finding and comparing online casinos with advanced filtering and comparison features."
+msgstr ""
+
+#. Author of the plugin
+#: wp-rado-casino-finder.php
+msgid "RadoZ"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-rado-casino-finder.php
+msgid "https://github.com/RadoZ-dev"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:17
+#: src/Admin/AdminMenu.php:18
+msgid "Online Casinos Finder"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:28
+#: src/Admin/AdminMenu.php:29
+#: src/Core/PostTypes/OnlineCasino.php:21
+msgid "Add New Casino"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:36
+#: src/Admin/AdminMenu.php:37
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:31
+msgid "Custom Meta Fields"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:30
+msgid "Set Custom Meta Fields"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:39
+msgid "Field Heading:"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:41
+msgid "Field Label:"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:44
+#: src/Assets/AdminAssets.php:64
+msgid "Remove Field"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:48
+#: src/Assets/AdminAssets.php:65
+msgid "Dropdown Options:"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:60
+#: src/Assets/AdminAssets.php:66
+msgid "Add Option"
+msgstr ""
+
+#: src/Admin/CustomMetaFields.php:68
+msgid "Add Field"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:19
+msgid "Casino Information"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:58
+msgid "Casino Name"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:65
+msgid "Logo"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:67
+msgid "Recommended: 216 x 48px"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:73
+msgid "Upload Logo"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:76
+msgid "Remove Logo"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:86
+msgid "Number of Slot Games"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:93
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:106
+msgid "Packages"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:96
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:107
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:159
+msgid "-- Select --"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:97
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:108
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:98
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:109
+msgid "No"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:104
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:110
+msgid "VIP"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:115
+msgid "Offer"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:122
+msgid "Bonus Code"
+msgstr ""
+
+#: src/Admin/MetaBoxes/OnlineCasinoMetaBox.php:129
+msgid "Affiliate Link"
+msgstr ""
+
+#: src/Assets/AdminAssets.php:63
+msgid "Field Label"
+msgstr ""
+
+#: src/Assets/AdminAssets.php:73
+msgid "Select Logo"
+msgstr ""
+
+#: src/Assets/AdminAssets.php:74
+msgid "Use this image"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:17
+#: src/Core/PostTypes/OnlineCasino.php:19
+msgid "Online Casinos"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:18
+msgid "Online Casino"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:20
+msgid "Add New"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:22
+msgid "Edit Casino"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:23
+msgid "New Casino"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:24
+msgid "View Casino"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:25
+msgid "Search Casinos"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:26
+msgid "No casinos found"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:27
+msgid "No casinos found in Trash"
+msgstr ""
+
+#: src/Core/PostTypes/OnlineCasino.php:28
+msgid "All Casinos"
+msgstr ""
+
+#: src/Public/AJAX/OnlineCasinoQuizResult.php:49
+msgid "No matching casino found."
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:54
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:55
+msgid "Best"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:63
+msgid "Back"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:64
+msgid "Start Over"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:98
+msgid "Visit Casino"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:102
+msgid "Slot Games"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:115
+msgid " review"
+msgstr ""
+
+#: src/Public/Shortcodes/OnlineCasinoFinderQuiz.php:121
+msgid "Play at "
+msgstr ""
