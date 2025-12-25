@@ -60,6 +60,16 @@
       if (indicators[index]) {
         indicators[index].classList.add('is-active');
       }
+      if (index > 0 && !isShowingResults) {
+        backBtn.style.display = 'flex';
+      } else {
+        backBtn.style.display = 'none';
+      }
+      if (index > 0) {
+        startOverBtn.disabled = false;
+      } else {
+        startOverBtn.disabled = true;
+      }
     };
     const collectAnswers = () => {
       const data = {};
@@ -85,7 +95,7 @@
           lastStep.innerHTML = originalLastStepHTML;
           resultDiv.innerHTML = originalResultHTML;
           isShowingResults = false;
-          form.style.display = 'flex';
+          form.style.display = 'block';
           resultDiv.style.display = 'none';
           setActiveStep(currentStep);
           return;
@@ -103,13 +113,15 @@
         resultDiv.innerHTML = originalResultHTML;
         isShowingResults = false;
         form.reset();
-        form.style.display = 'flex';
+        form.style.display = 'block';
         resultDiv.style.display = 'none';
         currentStep = 0;
         steps.forEach(s => s.classList.remove('is-active'));
         indicators.forEach(i => i.classList.remove('is-active', 'is-completed'));
         steps[0].classList.add('is-active');
         indicators[0].classList.add('is-active');
+        backBtn.style.display = 'none';
+        startOverBtn.disabled = true;
       });
     }
     const submitQuiz = () => {
@@ -176,6 +188,18 @@
           }
           if (bonusCode) {
             bonusCode.textContent = casino.bonusCode || '';
+            bonusCode.style.cursor = 'pointer';
+            bonusCode.addEventListener('click', () => {
+              const originalText = bonusCode.textContent;
+              navigator.clipboard.writeText(originalText).then(() => {
+                bonusCode.textContent = 'COPIED!';
+                setTimeout(() => {
+                  bonusCode.textContent = originalText;
+                }, 2000);
+              }).catch(err => {
+                console.error('Failed to copy:', err);
+              });
+            });
           }
           if (postLink) {
             postLink.href = casino.permalink;
