@@ -5,7 +5,9 @@
     font-size: 16px;
     border: 2px solid $color-gray-border;
     border-radius: .5em;
-    padding: 1em;
+    padding: 1.5em 1em 2em;
+    max-width: 600px;
+    margin: 0 auto 2em;
 
 
     &__title {
@@ -111,7 +113,275 @@
         }
     }
 
+    &__start-over-and-back-buttons {
+        position: relative;
+        margin: 0 0 2.5em;
+    }
+
+    &__back-button {
+        display: none;
+        cursor: pointer;
+        position: absolute;
+        left: -1.5em;
+        top: 1.25em;
+        align-items: center;
+        gap: .5em;
+        width: 3em;
+        height: 3em;
+        padding: 0 1em;
+        border-radius: 4.5em;
+        border: 0;
+        background: $color-gray-background;
+        color: $color-black;
+        border: 1px solid $color-gray-border;
+        font-size: 1em;
+        font-weight: 700;
+        outline: none !important;
+        opacity: 1;
+        visibility: visible;
+        transition: all .5s;
+
+        &::before {
+            content: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 16L9 3.825L14.6 9.425L16 8L8 0L0 8L1.4 9.425L7 3.825L7 16L9 16Z' fill='%231C1B1F'/%3E%3C/svg%3E");
+            transform: rotate(-90deg);
+        }
+
+        &:hover {
+            width: auto;
+            
+            span {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+
+        span {
+            white-space: nowrap;
+            visibility: hidden;
+            opacity: 0;
+        }
+    }
+
+    &__start-over-button {
+        width: 100%;
+        background-color: $color-ochre;
+        border: none;
+        border-radius: .5em;
+        padding: 1em;
+        font-size: 1em;
+        color: $color-white;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+        text-transform: uppercase;
+
+        &:hover:not(:disabled) {
+            background-color: $color-yellow;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__question {
+        font-size: 1em;
+        margin: 0 0 1em;
+        font-weight: 600;
+        text-align: center;
+
+        @include breakpoint($large-mobile-breakpoint) {
+            font-size: 1.25em;
+            margin-bottom: 1.5em;
+        }
+    }
+
+    &__answers {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+
+        label {
+            flex: 1 1 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1em;
+            padding: 1em;
+            border: 2px solid $color-gray-border;
+            border-radius: .5em;
+            cursor: pointer;
+            transition: 0.3s ease;
+            position: relative;
+            font-weight: 600;
+
+            &:hover {
+                border-color: $color-green;
+                color: $color-green;
+                background-color: $color-gray-background;
+            }
+
+            input[type="radio"] {
+                visibility: hidden;
+                position: absolute;
+            }
+
+            .online-casino-finder-quiz__answer-text {
+                font-size: 1em;
+            }
+        }
+    }
+
     &__result {
         display: none;
+        flex-direction: column;
+        border: 2px solid $color-gray-border;
+        border-radius: 1em;
+        padding: .75em;
+
+        &-logo {
+            display: flex;
+            justify-content: center;
+            padding: .5em;
+            background-color: rgba($color-gray-border, .4);
+            margin-bottom: 1em;
+            border-radius: .25em;
+        }
+
+        &-casino-details {
+            display: flex;
+            gap: .5em;
+            margin-bottom: 1em;
+
+            .details-item {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                justify-content: space-between;
+                background-color: rgba($color-gray-border, .4);
+                padding: .4em .8em;
+                border-radius: .25em;
+                font-weight: 600;
+                font-size: 10px;
+
+                @include breakpoint($large-mobile-breakpoint) {
+                    font-size: 16px;
+                }
+
+                &-value {
+                    font-size: 1.4em;
+                    font-weight: 700;
+                    line-height: 2.2em;
+                    text-transform: uppercase;
+                }
+            }
+        }
+
+        &-post-link {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1em;
+            background-color: rgba($color-gray-border, .4);
+            margin-bottom: 1em;
+            border-radius: .5em;
+            text-decoration: none;
+            outline: none;
+
+            &:hover {
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            p {
+                font-size: 10px;
+                line-height: 1.2em;
+                color: rgba($color-black, .6);
+                font-weight: 500;
+                margin: 0 0 .4em;
+                text-align: center;
+
+                @include breakpoint($large-mobile-breakpoint) {
+                    font-size: 16px;
+                }
+
+                &.online-casino-finder-quiz__result-offer {
+                    font-size: 1em;
+                    font-weight: 600;
+                    color: $color-black;
+                    margin: 0;
+
+                    @include breakpoint($large-mobile-breakpoint) {
+                        font-size: 1.4em;
+                        max-width: 70%;
+                    }
+                }
+            }
+        }
+
+        &-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: .625em;
+
+            @include breakpoint($large-mobile-breakpoint) {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1em;
+            }
+        }
+
+        &-bonus-code {
+            font-size: 1em;
+            line-height: 1;
+            font-weight: 700;
+            text-align: center;
+            border: 2px dashed $color-ochre;
+            border-radius: .25em;
+            color: rgba($color-ochre, .6);
+            background-color: rgba($color-yellow, .1);
+            padding: .75em;
+            position: relative;
+            flex: 1 1 0;
+
+            @include breakpoint($large-mobile-breakpoint) {
+                padding: 1em;
+            }
+
+            &::after {
+                content: '';
+                display: block;
+                width: 1em;
+                height: 1.125em;
+                position: absolute;
+                background: url(../../src/img/copy.svg) no-repeat center / contain;
+                bottom: calc(50% - .5625em);
+                right: .75em;
+            }
+        }
+
+        &-affiliate-button {
+            flex: 1 1 0;
+            background-color: $color-green;
+            color: $color-white;
+            text-align: center;
+            padding: 1em;
+            border-radius: .5em;
+            font-size: 1em;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+
+            &:hover {
+                background-color: darken($color-green, 10%);
+                text-decoration: none;
+            }
+        }
     }
 }

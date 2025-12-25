@@ -5,7 +5,9 @@
   font-size: 16px;
   border: 2px solid #E2E6E9;
   border-radius: 0.5em;
-  padding: 1em;
+  padding: 1.5em 1em 2em;
+  max-width: 600px;
+  margin: 0 auto 2em;
 }
 .online-casino-finder-quiz__title {
   font-size: 1.5em;
@@ -98,8 +100,254 @@
 .online-casino-finder-quiz__quiz-step.is-active {
   display: block;
 }
+.online-casino-finder-quiz__start-over-and-back-buttons {
+  position: relative;
+  margin: 0 0 2.5em;
+}
+.online-casino-finder-quiz__back-button {
+  display: none;
+  cursor: pointer;
+  position: absolute;
+  left: -1.5em;
+  top: 1.25em;
+  align-items: center;
+  gap: 0.5em;
+  width: 3em;
+  height: 3em;
+  padding: 0 1em;
+  border-radius: 4.5em;
+  border: 0;
+  background: #F3F5F6;
+  color: #222222;
+  border: 1px solid #E2E6E9;
+  font-size: 1em;
+  font-weight: 700;
+  outline: none !important;
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.5s;
+}
+.online-casino-finder-quiz__back-button::before {
+  content: url("data:image/svg+xml,%3Csvg width=%2716%27 height=%2716%27 viewBox=%270 0 16 16%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M9 16L9 3.825L14.6 9.425L16 8L8 0L0 8L1.4 9.425L7 3.825L7 16L9 16Z%27 fill=%27%231C1B1F%27/%3E%3C/svg%3E");
+  transform: rotate(-90deg);
+}
+.online-casino-finder-quiz__back-button:hover {
+  width: auto;
+}
+.online-casino-finder-quiz__back-button:hover span {
+  visibility: visible;
+  opacity: 1;
+}
+.online-casino-finder-quiz__back-button span {
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+}
+.online-casino-finder-quiz__start-over-button {
+  width: 100%;
+  background-color: #C29034;
+  border: none;
+  border-radius: 0.5em;
+  padding: 1em;
+  font-size: 1em;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+}
+.online-casino-finder-quiz__start-over-button:hover:not(:disabled) {
+  background-color: #FFD900;
+}
+.online-casino-finder-quiz__start-over-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.online-casino-finder-quiz__question {
+  font-size: 1em;
+  margin: 0 0 1em;
+  font-weight: 600;
+  text-align: center;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__question {
+    font-size: 1.25em;
+    margin-bottom: 1.5em;
+  }
+}
+.online-casino-finder-quiz__answers {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.online-casino-finder-quiz__answers label {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 1em;
+  border: 2px solid #E2E6E9;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: 0.3s ease;
+  position: relative;
+  font-weight: 600;
+}
+.online-casino-finder-quiz__answers label:hover {
+  border-color: #0FC47F;
+  color: #0FC47F;
+  background-color: #F3F5F6;
+}
+.online-casino-finder-quiz__answers label input[type=radio] {
+  visibility: hidden;
+  position: absolute;
+}
+.online-casino-finder-quiz__answers label .online-casino-finder-quiz__answer-text {
+  font-size: 1em;
+}
 .online-casino-finder-quiz__result {
   display: none;
+  flex-direction: column;
+  border: 2px solid #E2E6E9;
+  border-radius: 1em;
+  padding: 0.75em;
+}
+.online-casino-finder-quiz__result-logo {
+  display: flex;
+  justify-content: center;
+  padding: 0.5em;
+  background-color: rgba(226, 230, 233, 0.4);
+  margin-bottom: 1em;
+  border-radius: 0.25em;
+}
+.online-casino-finder-quiz__result-casino-details {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: 1em;
+}
+.online-casino-finder-quiz__result-casino-details .details-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  background-color: rgba(226, 230, 233, 0.4);
+  padding: 0.4em 0.8em;
+  border-radius: 0.25em;
+  font-weight: 600;
+  font-size: 10px;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__result-casino-details .details-item {
+    font-size: 16px;
+  }
+}
+.online-casino-finder-quiz__result-casino-details .details-item-value {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 2.2em;
+  text-transform: uppercase;
+}
+.online-casino-finder-quiz__result-post-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1em;
+  background-color: rgba(226, 230, 233, 0.4);
+  margin-bottom: 1em;
+  border-radius: 0.5em;
+  text-decoration: none;
+  outline: none;
+}
+.online-casino-finder-quiz__result-post-link:hover {
+  text-decoration: none;
+  cursor: pointer;
+}
+.online-casino-finder-quiz__result-post-link p {
+  font-size: 10px;
+  line-height: 1.2em;
+  color: rgba(34, 34, 34, 0.6);
+  font-weight: 500;
+  margin: 0 0 0.4em;
+  text-align: center;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__result-post-link p {
+    font-size: 16px;
+  }
+}
+.online-casino-finder-quiz__result-post-link p.online-casino-finder-quiz__result-offer {
+  font-size: 1em;
+  font-weight: 600;
+  color: #222222;
+  margin: 0;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__result-post-link p.online-casino-finder-quiz__result-offer {
+    font-size: 1.4em;
+    max-width: 70%;
+  }
+}
+.online-casino-finder-quiz__result-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625em;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__result-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+  }
+}
+.online-casino-finder-quiz__result-bonus-code {
+  font-size: 1em;
+  line-height: 1;
+  font-weight: 700;
+  text-align: center;
+  border: 2px dashed #C29034;
+  border-radius: 0.25em;
+  color: rgba(194, 144, 52, 0.6);
+  background-color: rgba(255, 217, 0, 0.1);
+  padding: 0.75em;
+  position: relative;
+  flex: 1 1 0;
+}
+@media (min-width: 480px) {
+  .online-casino-finder-quiz__result-bonus-code {
+    padding: 1em;
+  }
+}
+.online-casino-finder-quiz__result-bonus-code::after {
+  content: "";
+  display: block;
+  width: 1em;
+  height: 1.125em;
+  position: absolute;
+  background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAxOCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDFWNC40QzEyIDQuOTYwMDUgMTIgNS4yNDAwOCAxMi4xMDkgNS40NTM5OUMxMi4yMDQ5IDUuNjQyMTUgMTIuMzU3OCA1Ljc5NTEzIDEyLjU0NiA1Ljg5MTAxQzEyLjc1OTkgNiAxMy4wMzk5IDYgMTMuNiA2SDE3TTcgNkgzQzEuODk1NDMgNiAxIDYuODk1NDMgMSA4VjE3QzEgMTguMTA0NiAxLjg5NTQzIDE5IDMgMTlIOUMxMC4xMDQ2IDE5IDExIDE4LjEwNDYgMTEgMTdWMTRNMTMgMUgxMC4yQzkuMDc5ODkgMSA4LjUxOTg0IDEgOC4wOTIwMiAxLjIxNzk5QzcuNzE1NjkgMS40MDk3MyA3LjQwOTczIDEuNzE1NjkgNy4yMTc5OSAyLjA5MjAyQzcgMi41MTk4NCA3IDMuMDc5OSA3IDQuMlYxMC44QzcgMTEuOTIwMSA3IDEyLjQ4MDIgNy4yMTc5OSAxMi45MDhDNy40MDk3MyAxMy4yODQzIDcuNzE1NjkgMTMuNTkwMyA4LjA5MjAyIDEzLjc4MkM4LjUxOTg0IDE0IDkuMDc5OSAxNCAxMC4yIDE0SDEzLjhDMTQuOTIwMSAxNCAxNS40ODAyIDE0IDE1LjkwOCAxMy43ODJDMTYuMjg0MyAxMy41OTAzIDE2LjU5MDMgMTMuMjg0MyAxNi43ODIgMTIuOTA4QzE3IDEyLjQ4MDIgMTcgMTEuOTIwMSAxNyAxMC44VjVMMTMgMVoiIHN0cm9rZT0iI0MyOTAzNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=) no-repeat center/contain;
+  bottom: calc(50% - 0.5625em);
+  right: 0.75em;
+}
+.online-casino-finder-quiz__result-affiliate-button {
+  flex: 1 1 0;
+  background-color: #0FC47F;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1em;
+  border-radius: 0.5em;
+  font-size: 1em;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+.online-casino-finder-quiz__result-affiliate-button:hover {
+  background-color: rgb(11.3744075829, 148.6255924171, 96.3033175355);
+  text-decoration: none;
 }
 
 /*# sourceMappingURL=main.css.map*/
