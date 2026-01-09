@@ -10,8 +10,11 @@ use WpRadoCasinoFinder\Assets\AdminAssets;
 use WpRadoCasinoFinder\Assets\PublicAssets;
 use WpRadoCasinoFinder\Core\PostTypes\OnlineCasino as OnlineCasinoPostType;
 use WpRadoCasinoFinder\Core\Traits\Singleton;
+use WpRadoCasinoFinder\Database\Tables\CasinoRatings;
 use WpRadoCasinoFinder\Public\Shortcodes\OnlineCasinoFinderQuiz;
+use WpRadoCasinoFinder\Public\Shortcodes\CasinoRating;
 use WpRadoCasinoFinder\Public\AJAX\OnlineCasinoQuizResult;
+use WpRadoCasinoFinder\Public\AJAX\CasinoRatingHandler;
 
 class PluginInit
 {
@@ -30,6 +33,9 @@ class PluginInit
         new PublicAssets();
         new OnlineCasinoFinderQuiz();
         new OnlineCasinoQuizResult();
+        new CasinoRatings();
+        new CasinoRating();
+        new CasinoRatingHandler();
 
         if ( is_admin() ) {
             new AdminMenu();

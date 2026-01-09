@@ -30,6 +30,14 @@ class PublicAssets {
                 'ajaxUrl' => admin_url( 'admin-ajax.php' ),
             ]
         );
+        
+        wp_localize_script(
+            'wp-rado-casino-finder-public',
+            'wpRadoCasinoRating',
+            [
+                'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            ]
+        );
     }
 
     public function enqueue_styles(): void {
@@ -51,7 +59,7 @@ class PublicAssets {
         }
 
         global $post;
-        if ( $post && has_shortcode( $post->post_content, 'online_casino_finder_quiz' ) ) {
+        if ( $post && ( has_shortcode( $post->post_content, 'online_casino_finder_quiz' ) || has_shortcode( $post->post_content, 'casino_rating' ) ) ) {
             return true;
         }
 

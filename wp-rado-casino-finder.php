@@ -27,6 +27,7 @@ if ( ! file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 require __DIR__ . '/vendor/autoload.php';
 
 use WpRadoCasinoFinder\PluginInit;
+use WpRadoCasinoFinder\Core\Activator;
 
 function wp_rado_casino_finder_init() {
     load_plugin_textdomain( 
@@ -38,3 +39,5 @@ function wp_rado_casino_finder_init() {
     PluginInit::getInstance();
 }
 add_action( 'plugins_loaded', 'wp_rado_casino_finder_init' );
+
+register_activation_hook( __FILE__, [ Activator::class, 'activate' ] );
